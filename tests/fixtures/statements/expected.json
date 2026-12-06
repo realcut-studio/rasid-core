@@ -1,0 +1,209 @@
+{
+  "hungerstation_2026-09.csv": {
+    "provider": "hungerstation",
+    "contract": {
+      "commission_rate": "0.18",
+      "payout_cycle_days": 7,
+      "delivery_fee_owner": "platform"
+    },
+    "as_of": "2026-10-25T23:59:00+03:00",
+    "rows_in_file": 31,
+    "orders_completed": 29,
+    "orders_cancelled": 1,
+    "profitability": {
+      "gross_sales": "3132.00",
+      "net_received": "2114.95",
+      "commission": "567.60",
+      "vat_on_commission": "85.16",
+      "restaurant_funded_discounts": "146.00",
+      "compensations": "37.00",
+      "ads_fees": "8.00",
+      "note": "net_received is the sum of every row's net (actual money), so it includes the duplicate row's negative net and excludes the unpaid order. Other totals cover completed orders with gross > 0."
+    },
+    "pii_columns_must_be_dropped": true,
+    "commission_includes_vat": false,
+    "findings": {
+      "channel.commission_above_contract": {
+        "category": "actual_loss",
+        "orders": [
+          "HS100003"
+        ],
+        "amount": "3.84"
+      },
+      "channel.completed_not_paid": {
+        "category": "potential_revenue",
+        "orders": [
+          "HS100007"
+        ],
+        "amount": "130.05"
+      },
+      "channel.payout_mismatch": {
+        "category": "actual_loss",
+        "orders": [
+          "HS100011"
+        ],
+        "amount": "9.50"
+      },
+      "channel.duplicate_deduction": {
+        "category": "actual_loss",
+        "orders": [
+          "HS100014"
+        ],
+        "amount": "33.74"
+      },
+      "channel.unexplained_compensation": {
+        "category": "estimated_loss",
+        "orders": [
+          "HS100017"
+        ],
+        "amount_low": "0.00",
+        "amount_high": "25.00"
+      },
+      "channel.loss_making_orders": {
+        "category": "exposure",
+        "threshold_net_ratio": "0.50",
+        "orders": [
+          "HS100021"
+        ]
+      }
+    }
+  },
+  "jahez_2026-09.csv": {
+    "provider": "jahez",
+    "contract": {
+      "commission_rate": "0.16",
+      "payout_cycle_days": 14,
+      "delivery_fee_owner": "platform"
+    },
+    "as_of": "2026-10-25T23:59:00+03:00",
+    "rows_in_file": 31,
+    "orders_completed": 29,
+    "orders_cancelled": 1,
+    "profitability": {
+      "gross_sales": "3132.00",
+      "net_received": "2186.98",
+      "commission": "504.96",
+      "vat_on_commission": "75.75",
+      "restaurant_funded_discounts": "146.00",
+      "compensations": "37.00",
+      "ads_fees": "8.00",
+      "note": "net_received is the sum of every row's net (actual money), so it includes the duplicate row's negative net and excludes the unpaid order. Other totals cover completed orders with gross > 0."
+    },
+    "pii_columns_must_be_dropped": true,
+    "commission_includes_vat": true,
+    "findings": {
+      "channel.commission_above_contract": {
+        "category": "actual_loss",
+        "orders": [
+          "JZ100003"
+        ],
+        "amount": "3.84"
+      },
+      "channel.completed_not_paid": {
+        "category": "potential_revenue",
+        "orders": [
+          "JZ100007"
+        ],
+        "amount": "133.82"
+      },
+      "channel.payout_mismatch": {
+        "category": "actual_loss",
+        "orders": [
+          "JZ100011"
+        ],
+        "amount": "9.50"
+      },
+      "channel.duplicate_deduction": {
+        "category": "actual_loss",
+        "orders": [
+          "JZ100014"
+        ],
+        "amount": "29.99"
+      },
+      "channel.unexplained_compensation": {
+        "category": "estimated_loss",
+        "orders": [
+          "JZ100017"
+        ],
+        "amount_low": "0.00",
+        "amount_high": "25.00"
+      },
+      "channel.loss_making_orders": {
+        "category": "exposure",
+        "threshold_net_ratio": "0.50",
+        "orders": [
+          "JZ100021"
+        ]
+      }
+    }
+  },
+  "keeta_2026-09.csv": {
+    "provider": "keeta",
+    "contract": {
+      "commission_rate": "0.15",
+      "payout_cycle_days": 7,
+      "delivery_fee_owner": "platform"
+    },
+    "as_of": "2026-10-25T23:59:00+03:00",
+    "rows_in_file": 31,
+    "orders_completed": 29,
+    "orders_cancelled": 1,
+    "profitability": {
+      "gross_sales": "3132.00",
+      "net_received": "2222.94",
+      "commission": "473.64",
+      "vat_on_commission": "71.09",
+      "restaurant_funded_discounts": "146.00",
+      "compensations": "37.00",
+      "ads_fees": "8.00",
+      "note": "net_received is the sum of every row's net (actual money), so it includes the duplicate row's negative net and excludes the unpaid order. Other totals cover completed orders with gross > 0."
+    },
+    "pii_columns_must_be_dropped": false,
+    "commission_includes_vat": false,
+    "findings": {
+      "channel.commission_above_contract": {
+        "category": "actual_loss",
+        "orders": [
+          "KT100003"
+        ],
+        "amount": "3.84"
+      },
+      "channel.completed_not_paid": {
+        "category": "potential_revenue",
+        "orders": [
+          "KT100007"
+        ],
+        "amount": "135.71"
+      },
+      "channel.payout_mismatch": {
+        "category": "actual_loss",
+        "orders": [
+          "KT100011"
+        ],
+        "amount": "9.50"
+      },
+      "channel.duplicate_deduction": {
+        "category": "actual_loss",
+        "orders": [
+          "KT100014"
+        ],
+        "amount": "28.12"
+      },
+      "channel.unexplained_compensation": {
+        "category": "estimated_loss",
+        "orders": [
+          "KT100017"
+        ],
+        "amount_low": "0.00",
+        "amount_high": "25.00"
+      },
+      "channel.loss_making_orders": {
+        "category": "exposure",
+        "threshold_net_ratio": "0.50",
+        "orders": [
+          "KT100021"
+        ]
+      }
+    }
+  }
+}
