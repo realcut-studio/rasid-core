@@ -273,7 +273,7 @@ KEETA_FULL_HEADERS = [
 
 
 def test_keeta_compensation_to_the_merchant_is_added_not_deducted() -> None:
-    """تدقيق Codex (C01): 100 + تعويض للمطعم 5 − خصومات 41 = صافٍ 64، بلا فرق."""
+    """تدقيق مستقل (C01): 100 + تعويض للمطعم 5 − خصومات 41 = صافٍ 64، بلا فرق."""
     row: list[object] = [
         "Brand", "Branch A", 1001, "", "1 Aug 2026", "K1", "Completed", "Delivery Order",
         100, 0, 5, 0, 0, -20, -2, -1, -3, 0, -4, -5, -41, -1, -2, -3, 0, 64,

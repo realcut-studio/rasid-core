@@ -36,7 +36,7 @@ class NegativeStockRule:
     code = "stock.negative"
     version = 5
     """٢: الحكم للمتغيّر لا لمجموع المنتج، والبصمة تتبع مجموعة الأصناف.
-    ٥: متغيّرٌ بلا سعر لا يستعير سعر المنتج الأب، بقرار المالك (2026-10-04).
+    ٥: متغيّرٌ بلا سعر لا يستعير سعر المنتج الأب، بقرار (2026-10-04).
 
     كانت البصمة واحدة لكل متجر (`subject=""`)، فتجاهلُ التاجر لمنتجٍ واحد كان
     يُخفي كل منتجٍ ينزل تحت الصفر بعده. والآن أيّ تغيّر في الأصناف السالبة
@@ -49,7 +49,7 @@ class NegativeStockRule:
             return RuleOutcome.skipped(self.code, REASON_NO_DATA)
 
         negative = [item for product in dataset.products for item in _negative_items(product)]
-        # صنفٌ بلا سعر قيمته مجهولة لا صفر: يُعلن ولا يدخل المبلغ (مراجعة Codex).
+        # صنفٌ بلا سعر قيمته مجهولة لا صفر: يُعلن ولا يدخل المبلغ (مراجعة مستقل).
         unpriced = sorted({item.product_id for item in negative if not item.price.is_positive})
         priced = [item for item in negative if item.price.is_positive]
         skips = (
@@ -142,7 +142,7 @@ def _negative_items(product: ProductView) -> list[_StockItem]:
                 product_id=product.external_id,
                 variant_id=variant.external_id,
                 quantity=variant.quantity,
-                # **سعر المتغيّر وحده** (C-STOCK، محرك Codex المستقل؛ قرار المالك
+                # **سعر المتغيّر وحده** (C-STOCK، محرك مستقل؛ قرار
                 # 2026-10-04): المقاس قد يختلف سعره عن الأب، واستعارة سعر الأب
                 # كانت تخترع مبلغًا. بلا سعر يُعلن الصنف ولا يُسعَّر.
                 price=variant.price,

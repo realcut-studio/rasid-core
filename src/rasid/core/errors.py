@@ -153,7 +153,7 @@ class CredentialsRejectedError(ConnectorError):
 
 
 class BillingUnavailableError(RasidError):
-    """صفحة التطبيق في متجر المنصة غير مضبوطة بعد (`SALLA_APP_STORE_URL`).
+    """صفحة التطبيق في متجر المنصة غير مضبوطة بعد.
 
     كان المسار يعيد رابطًا فارغًا، فتسقط الواجهة بـ`Invalid URL` عند التحويل
     وترى المالكة صفحة «تعطّلت». الرابط لا يوجد قبل نشر التطبيق في المنصة.

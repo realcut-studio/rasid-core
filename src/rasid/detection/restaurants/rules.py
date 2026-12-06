@@ -140,7 +140,7 @@ class CommissionAboveContractRule:
             # المتوقع في الأدلة على أساس المخصوم نفسه: شامل الضريبة إن كان العمود
             # شاملًا، وإلا قارن المطعم 22.08 شاملة بـ15.36 صافية وظنّ الفرق كله.
             # والمطالبة على أساس واحد معلن: قبل الضريبة، وعموداها في الأدلة على
-            # الأساس نفسه، فالمطالبة = المخصوم − المتوقع حرفيًا (تدقيق Codex، H04).
+            # الأساس نفسه، فالمطالبة = المخصوم − المتوقع حرفيًا (تدقيق مستقل، H04).
             if dataset.commission_includes_vat:
                 comparable = expected + _cents(expected * VAT_RATE)
                 charged_ex_vat = _cents(charged / (1 + VAT_RATE))
@@ -148,8 +148,8 @@ class CommissionAboveContractRule:
                 comparable = expected
                 charged_ex_vat = _cents(charged)
             # سطر آخر للطلب نفسه أعاد مالًا للمطعم (صافٍ موجب أو إضافة): قد يكون
-            # ردّ العمولة (تدقيق Codex، C04). يُطرح من الزيادة: ردّ كامل يغلقها،
-            # وردّ جزئي يُبقي ما لم يُردّ ولا يُسقط الطلب كله (تحقق Codex، R01).
+            # ردّ العمولة (تدقيق مستقل، C04). يُطرح من الزيادة: ردّ كامل يغلقها،
+            # وردّ جزئي يُبقي ما لم يُردّ ولا يُسقط الطلب كله (تحقق مستقل، R01).
             refunded = _refunded(line, by_order[line.external_order_id])
             refunded = _cents(
                 refunded / (1 + VAT_RATE) if dataset.commission_includes_vat else refunded
@@ -251,7 +251,7 @@ class CompletedNotPaidRule:
                     payout_cycle_days=str(contract.payout_cycle_days),
                     order=order_id,
                     # المبيعات ناقص الخصومات **المذكورة**: إن لم يُقرّ المطعم باكتمالها
-                    # فالرقم حد أعلى لما يُنتظر (تدقيق Codex، M03).
+                    # فالرقم حد أعلى لما يُنتظر (تدقيق مستقل، M03).
                     upper_bound=str(not dataset.deductions_declared_complete).lower(),
                 )
             )
@@ -302,7 +302,7 @@ class PayoutMismatchRule:
         if skip is not None:
             return skip
         # عمود الضريبة يُطرح دائمًا: مع عمولة شاملة قد يكون ضريبة رسم آخر لا
-        # ضريبتها، وتركه يجعل الصف المتوازن فرقًا (تحقق Codex، C03). وإن كان
+        # ضريبتها، وتركه يجعل الصف المتوازن فرقًا (تحقق مستقل، C03). وإن كان
         # ضريبتها مكررة فطرحه يصغّر الفرق لا يكبّره: الرقم حد أدنى لا مبالغة.
         include_vat = True
         rows: list[Evidence] = []
@@ -350,7 +350,7 @@ class PayoutMismatchRule:
         # الخصومات، **وحالة مربوطة** (بلا عمود حالة لا نعرف أن الطلب اكتمل؛
         # «مكتمل» افتراض الاستيراد لا قول الكشف)، **ومعنى ضريبة واضح**: عمولة
         # شاملة الضريبة مع عمود ضريبة منفصل لا يُعرف أهو ضريبتها مكررة أم ضريبة
-        # رسم آخر (تدقيق Codex، C02 وC03).
+        # رسم آخر (تدقيق مستقل، C02 وC03).
         vat_ambiguous = dataset.commission_includes_vat and dataset.has(LineField.vat_amount)
         # السبب الأول الناقص يُقال للمطعم: أكّد اكتمال الخصومات وبقي الرقم تقديريًا
         # بلا تفسير، فظنّ إقراره لم يُحفظ (رحلة 2026-11-07، كشف جاهز بلا حالة).
@@ -442,7 +442,7 @@ class DuplicateDeductionRule:
                 if extra.vat_amount is not None and not dataset.commission_includes_vat:
                     repeated = repeated + extra.vat_amount
                 # الصافي السالب يجب أن يغطي المبلغ المطالب به: سطر أخذ ريالًا واحدًا
-                # لا يثبت خصمًا مكررًا بعشرين (تدقيق Codex، M04).
+                # لا يثبت خصمًا مكررًا بعشرين (تدقيق مستقل، M04).
                 net = extra.net_payout
                 if net is None or -net.amount + TOLERANCE < repeated.amount:
                     continue

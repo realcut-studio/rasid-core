@@ -184,8 +184,8 @@ def date_orders(
     """(تاريخ الطلب شهر أولًا، تاريخ الصرف شهر أولًا، ملتبس).
 
     الترتيب للعمود كله لا لكل خلية: كان يُقرأ كل تاريخ وحده، فتُقبل «03/04/2026»
-    3 أبريل في ملف كله شهر أولًا (تدقيق Codex، M07). ولكل عمود دليله: كشف قد
-    يكتب تاريخ الصرف بغير صيغة تاريخ الطلب (تحقق Codex، R02). عمود بلا دليل
+    3 أبريل في ملف كله شهر أولًا (تدقيق مستقل، M07). ولكل عمود دليله: كشف قد
+    يكتب تاريخ الصرف بغير صيغة تاريخ الطلب (تحقق مستقل، R02). عمود بلا دليل
     يأخذ دليل العمود الآخر. وملف بلا دليل فيه «08/01/2026» ملتبس: يُسأل المطعم
     ولا يُفترض عنه. واختياره لا يغلب دليل الملف: «31/08/2026» لا تُقرأ شهرًا أولًا.
     """
@@ -313,7 +313,7 @@ def normalize_rows(
             if value < 0 and name not in SIGNED_FIELDS:
                 return "statements.reject.amount_negative"
             total = value if total is None else total + value
-        # الحد لكل عمود لا يكفي: مجموع أعمدة يتجاوز سعة القاعدة (تدقيق Codex، M09).
+        # الحد لكل عمود لا يكفي: مجموع أعمدة يتجاوز سعة القاعدة (تدقيق مستقل، M09).
         if total is not None and abs(total) >= MAX_AMOUNT:
             return "statements.reject.amount_unreadable"
         return total
@@ -346,7 +346,7 @@ def normalize_rows(
             continue
         paid_raw = cell(row, LineField.paid_out_at)
         # نص السبب حرٌّ وقد يحمل اسم العميل أو جواله، والقاعدة تحتاج وجوده لا
-        # نصّه. يُحفظ وسم ثابت لا النص (تدقيق Codex، H02).
+        # نصّه. يُحفظ وسم ثابت لا النص (تدقيق مستقل، H02).
         reason = REASON_GIVEN if cell(row, LineField.compensation_reason).strip() else None
         status = (
             parse_status(cell(row, LineField.status))

@@ -63,7 +63,7 @@ class TestParsing:
     @pytest.mark.parametrize(
         ("raw", "expected"),
         [
-            ("15.00", Decimal("15.0000")),  # سلة تعيد الخصم نصًّا — assumptions V-34
+            ("15.00", Decimal("15.0000")),  # المنصة تعيد الخصم نصًّا — assumptions V-34
             (15, Decimal("15.0000")),
             (Decimal("15.5"), Decimal("15.5000")),
             (" 15.50 ", Decimal("15.5000")),

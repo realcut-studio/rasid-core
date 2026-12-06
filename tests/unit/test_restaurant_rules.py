@@ -353,7 +353,7 @@ def _set(
 
 
 def test_without_a_status_column_a_payout_gap_is_never_confirmed() -> None:
-    """تدقيق Codex (C02): 100 مبيعات و0 صافٍ بلا حالة قد يكون طلبًا ملغى."""
+    """تدقيق مستقل (C02): 100 مبيعات و0 صافٍ بلا حالة قد يكون طلبًا ملغى."""
     data = _set(
         (_line("A", "100", "0", commission_amount="0"),),
         {F.external_order_id, F.ordered_at, F.gross_amount, F.net_payout, F.commission_amount},
@@ -364,7 +364,7 @@ def test_without_a_status_column_a_payout_gap_is_never_confirmed() -> None:
 
 
 def test_a_vat_column_beside_a_vat_inclusive_commission_is_not_confirmed() -> None:
-    """تدقيق Codex (C03): 100 − 23 شاملة − 2 رسم − 0.30 ضريبته = 74.70 صحيح."""
+    """تدقيق مستقل (C03): 100 − 23 شاملة − 2 رسم − 0.30 ضريبته = 74.70 صحيح."""
     data = _set(
         (_line("A", "100", "74.70", commission_amount="23", other_fees="2", vat_amount="0.30"),),
         {F.external_order_id, F.ordered_at, F.status, F.gross_amount, F.net_payout,
@@ -372,12 +372,12 @@ def test_a_vat_column_beside_a_vat_inclusive_commission_is_not_confirmed() -> No
         deductions_declared_complete=True,
         commission_includes_vat=True,
     )  # fmt: skip
-    # ولا تقدير أيضًا: الصف متوازن، و0.30 الفرق كان ضريبة الرسم (تحقق Codex).
+    # ولا تقدير أيضًا: الصف متوازن، و0.30 الفرق كان ضريبة الرسم (تحقق مستقل).
     assert PayoutMismatchRule().evaluate(data).findings == ()
 
 
 def test_a_refunded_commission_is_not_a_confirmed_overcharge() -> None:
-    """تدقيق Codex (C04): عقد 20%، عمولة 30 ثم سطر ردٍّ يعيد 30 للمطعم."""
+    """تدقيق مستقل (C04): عقد 20%، عمولة 30 ثم سطر ردٍّ يعيد 30 للمطعم."""
     contract = ChannelContract(
         commission_rate=Decimal("0.20"), payout_cycle_days=14, valid_from=date(2026, 1, 1)
     )
@@ -398,7 +398,7 @@ def test_a_refunded_commission_is_not_a_confirmed_overcharge() -> None:
 
 
 def test_a_partial_refund_leaves_the_rest_of_the_overcharge() -> None:
-    """تحقق Codex (R01): ردّ 1 من زيادة 10 يُبقي 9، لا يُسقط الطلب كله."""
+    """تحقق مستقل (R01): ردّ 1 من زيادة 10 يُبقي 9، لا يُسقط الطلب كله."""
     contract = ChannelContract(
         commission_rate=Decimal("0.20"), payout_cycle_days=14, valid_from=date(2026, 1, 1)
     )
@@ -418,7 +418,7 @@ def test_a_partial_refund_leaves_the_rest_of_the_overcharge() -> None:
 
 
 def test_an_upload_without_net_does_not_re_estimate_a_known_net() -> None:
-    """تدقيق Codex (H03): صافٍ معلوم 50 + تقدير 80 = 130، لا 160."""
+    """تدقيق مستقل (H03): صافٍ معلوم 50 + تقدير 80 = 130، لا 160."""
     known = _line("A", "100", "50", commission_amount="20")
     unknown = replace(_line("B", "100", None, commission_amount="20"), net_known=False)
     data = _set(
@@ -436,7 +436,7 @@ def test_an_upload_without_net_does_not_re_estimate_a_known_net() -> None:
 
 @pytest.mark.parametrize("name", sorted(EXPECTED))
 def test_every_confirmed_claim_is_exactly_the_difference_of_its_columns(name: str) -> None:
-    """تدقيق Codex (H04): ملف الاعتراض يعرض عمودين ومطالبة؛ يجب أن تساوي فرقهما."""
+    """تدقيق مستقل (H04): ملف الاعتراض يعرض عمودين ومطالبة؛ يجب أن تساوي فرقهما."""
     outcome = evaluate_channel(load(name))
     checked = 0
     for finding in outcome.findings:
@@ -452,7 +452,7 @@ def test_every_confirmed_claim_is_exactly_the_difference_of_its_columns(name: st
 
 
 def test_a_small_negative_net_does_not_prove_a_full_duplicate() -> None:
-    """تدقيق Codex (M04): سطر أخذ ريالًا لا يثبت خصمًا مكررًا بعشرين."""
+    """تدقيق مستقل (M04): سطر أخذ ريالًا لا يثبت خصمًا مكررًا بعشرين."""
     data = _set(
         (
             _line("A", "100", "80", commission_amount="20"),

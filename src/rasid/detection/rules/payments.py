@@ -94,7 +94,7 @@ def _payments_cover_the_window(dataset: Dataset) -> bool:
         return False
     # **نافذةٌ تنتهي قبل لحظة الحكم تُخفي إعادة المحاولة.** `Dataset` يقصّ الطلبات
     # عند `window_to`، فطلبٌ مدفوع بعده لنفس العميل غير مرئي أصلًا، ومتعثّرٌ قبله
-    # بأقل من أسبوع لا يُحكم بعدم تعافيه (مراجعة Codex، 2026-09-30).
+    # بأقل من أسبوع لا يُحكم بعدم تعافيه (مراجعة مستقل، 2026-09-30).
     window_to = dataset.window_to
     if (
         window_to is not None
@@ -275,7 +275,7 @@ class FailedPaymentRule:
             if candidate.external_id in fully_paid and candidate.customer_ref is not None:
                 paid_by_customer.setdefault(candidate.customer_ref, []).append(candidate)
 
-        # **طلبٌ مدفوع واحد يُعافي محاولةً واحدة** (مراجعة Codex): كان يمحو كل
+        # **طلبٌ مدفوع واحد يُعافي محاولةً واحدة** (مراجعة مستقل): كان يمحو كل
         # متعثّر لنفس العميل في أسبوعه، فشراءٌ بمئة يُسقط سلّتين بمئتين. المحاولات
         # المتكرّرة للسلة نفسها مجموعةٌ واحدة (`_attempt_groups`)، والمدفوع يُحجز لها.
         used: set[str] = set()
@@ -428,7 +428,7 @@ class FailedPaymentRule:
             severity=Severity.high,
             confidence_score=Decimal(confidence_of(exact=recovery_measurable)),
             amount=total,
-            # **البصمة تتبع الطلبات المعدودة** (مراجعة Codex): كانت واحدة لكل متجر،
+            # **البصمة تتبع الطلبات المعدودة** (مراجعة مستقل): كانت واحدة لكل متجر،
             # فاستبعادُ التاجر لطلبات هذا الشهر يُخفي متعثّرات الشهر القادم معها.
             subject=",".join(sorted(order.external_id for order in counted)),
             formula=(

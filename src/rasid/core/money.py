@@ -56,7 +56,7 @@ class Money:
     def parse(cls, value: str | int | Decimal, currency: str = DEFAULT_CURRENCY) -> Self:
         """يقبل نصًا أو عددًا صحيحًا أو Decimal. **لا يقبل float عمدًا.**
 
-        سلة تعيد بعض المبالغ نصًّا (`"15.00"`) وبعضها رقمًا — انظر
+        المنصة تعيد بعض المبالغ نصًّا (`"15.00"`) وبعضها رقمًا — انظر
         `docs/assumptions.md` V-34. كلاهما يمر من هنا.
         """
         if isinstance(value, float):

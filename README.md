@@ -4,6 +4,8 @@
 
 Delivery apps in Saudi Arabia (HungerStation, Jahez, Keeta, …) advertise a commission around 18%, but discounts, fees, compensations and delayed payouts push the real cost far higher. Restaurants rarely reconcile their payout statements because every app exports a different, messy file. Rasid Core is the part of the Rasid product that does that work.
 
+Website: https://rasid.one
+
 This repository is the reusable core of a private SaaS product, published under Apache-2.0. It is early-stage and has no production users yet: this is the part of the product that stands on its own as well-tested code.
 
 ## What is inside

@@ -240,7 +240,7 @@ def _store(seed: int) -> Dataset:
             if row.status == TransactionStatus.refunded and row.order_external_id
         ),
     )
-    # عدّاد سلة: غالبًا يطابق ما يُحسب على الحدّ (فيُحكم)، وأحيانًا لا (فيُعلن نقصًا).
+    # عدّاد المنصة: غالبًا يطابق ما يُحسب على الحدّ (فيُحكم)، وأحيانًا لا (فيُعلن نقصًا).
     counted: dict[str, int] = defaultdict(int)
     for row in redemptions:
         if _counts_toward_limit(base, row):

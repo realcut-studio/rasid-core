@@ -372,7 +372,7 @@ _NOT_SALES = frozenset({"commission", "fee", "fees"})
 
 def _contradicts(field: LineField, header: str) -> bool:
     """مطابقة اسمٍ تنقض معناها: «Commission %» نسبة لا مبلغ، و«Settlement Date»
-    تاريخ صرف لا تاريخ طلب (تدقيق Codex، M21)، و«Order Type» ليس رقم طلب، و«Payout
+    تاريخ صرف لا تاريخ طلب (تدقيق مستقل، M21)، و«Order Type» ليس رقم طلب، و«Payout
     Date» ليس صافيًا، و«Net Sales» ليست إجمالي مبيعات (فحص 2026-10-30)."""
     money = field in SUMMABLE_FIELDS or field in {LineField.gross_amount, LineField.net_payout}
     hints: list[str] = []
@@ -386,7 +386,7 @@ def _contradicts(field: LineField, header: str) -> bool:
         hints.extend(_NOT_A_FEE)
     if field is LineField.compensation_amount:
         # «Total Compensation to Merchant» مال يُضاف للمطعم لا تعويض يُقتطع منه
-        # لعميل؛ ربطه خصمًا يقلب إشارته فيولّد فرق صافٍ كاذبًا (تحقق Codex، C01).
+        # لعميل؛ ربطه خصمًا يقلب إشارته فيولّد فرق صافٍ كاذبًا (تحقق مستقل، C01).
         hints.extend(_TO_MERCHANT)
     if field is LineField.gross_amount and ("net" in header.split() or "صافي" in header):
         return True

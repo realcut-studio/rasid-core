@@ -94,7 +94,7 @@ class PhoneChallengePurpose(StrEnum):
 class Platform(StrEnum):
     """المنصات المدعومة. واحدة الآن، والبنية تحتمل غيرها بلا تعديل المحرك."""
 
-    salla = "salla"
+    ecommerce = "ecommerce"
 
 
 class StoreStatus(StrEnum):
@@ -109,7 +109,7 @@ class StoreClaimResolution(StrEnum):
     """سبب إلغاء مطالبة ربط حين لا تكفي طوابعها للقول."""
 
     held_elsewhere = "held_elsewhere"
-    # المفوّض في سلة غير طالب الربط: أُرسل إلى بريده رابط إكمال (`store_link_requests`).
+    # المفوّض في المنصة غير طالب الربط: أُرسل إلى بريده رابط إكمال (`store_link_requests`).
     link_sent = "link_sent"
 
 
@@ -120,7 +120,7 @@ class StoreLinkState(StrEnum):
     accepted = "accepted"
     # صدر تفويضٌ أحدث للمتجر فأبطل توكن هذا الطلب، أو رُبط المتجر بطريق آخر.
     superseded = "superseded"
-    # أُلغي التثبيت في سلة قبل القبول.
+    # أُلغي التثبيت في المنصة قبل القبول.
     revoked = "revoked"
     # المتجر مربوط بمستأجر آخر: لا نقل تلقائي.
     held = "held"
@@ -204,7 +204,7 @@ class PaymentState(StrEnum):
     """حالة الدفع المُطبَّعة.
 
     `cod_pending` منفصلة عن `pending` عمدًا: طلب الدفع عند الاستلام يبدأ حياته
-    غير مدفوع، وخلطه بسلة تعثّر دفعها إلكترونيًا هو تحديدًا الخطأ الذي ضخّم
+    غير مدفوع، وخلطه بالمنصة تعثّر دفعها إلكترونيًا هو تحديدًا الخطأ الذي ضخّم
     الرقم في النسخة السابقة (`docs/audit.md` A-3).
     """
 
@@ -309,7 +309,7 @@ class FindingStatus(StrEnum):
 
     الأربع قبلها كلها أحكام بشرية على نتيجة قائمة. وهذه حكمُ المحرك على
     وجودها أصلًا: القاعدة عملت (أو أعلنت تخطّيها) ولم تُنتج هذه البصمة، فما
-    كان يُثبتها لم يعد قائمًا — كوبونٌ حُذف من سلة مثلًا.
+    كان يُثبتها لم يعد قائمًا — كوبونٌ حُذف من المنصة مثلًا.
 
     **ولا تُحذف النتيجة**: تاريخُ «كان هذا يقع» مطلوب. لكنها تخرج من
     المجاميع، وإلا بقي مبلغها في «مؤكَّدة» بينما `trend` يقول صفرًا و«ما لا
@@ -380,7 +380,7 @@ class SubscriptionStatus(StrEnum):
 
 
 class BillingProviderCode(StrEnum):
-    salla_billing = "salla_billing"
+    platform_billing = "platform_billing"
     manual = "manual"
 
 

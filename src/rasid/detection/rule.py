@@ -79,7 +79,7 @@ REASON_COUPON_EXPIRY_MISSING = "detection.skip.coupon_expiry_missing"
 REASON_COUPON_USAGE_LIMIT_UNUSABLE = "detection.skip.coupon_usage_limit_unusable"
 """حدّ استخدام غير قابل للاستعمال — `usage_limit <= 0` (`DET-20`).
 
-**ودلالته عند سلة غير معلومة**، والسؤال مفتوح في `assumptions.md` (Q-10).
+**ودلالته عند المنصة غير معلومة**، والسؤال مفتوح في `assumptions.md` (Q-10).
 قد يعني «بلا حدّ»، وقد يعني «موقوف»، وقد يكون قيمة افتراضية لحقل لم يُملأ.
 
 والقراءة الحرفية — «صفر استخدامات مسموحة» — تجعل **كل** استخدام للكوبون

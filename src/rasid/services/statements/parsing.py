@@ -77,7 +77,7 @@ def parse_statement(content: bytes) -> ParsedFile:
 
 
 def _decode(content: bytes) -> str:
-    # «Unicode Text» من Excel العربي UTF-16 ببادئة BOM (تدقيق Codex، M08).
+    # «Unicode Text» من Excel العربي UTF-16 ببادئة BOM (تدقيق مستقل، M08).
     if content.startswith((b"\xff\xfe", b"\xfe\xff")):
         try:
             text = content.decode("utf-16")
@@ -106,7 +106,7 @@ def _delimiter(head: str) -> str | None:
     """الفاصل الذي يعطي أكثر الصفوف عرضًا واحدًا، مع احترام الاقتباس.
 
     عدّ المحارف الخام كان يختار الفاصلة من ملاحظة مقتبسة فيها فواصل كثيرة،
-    فيصير الملف عمودًا واحدًا لا يُربط (فحص Codex 2026-11-07).
+    فيصير الملف عمودًا واحدًا لا يُربط (فحص مستقل 2026-11-07).
     """
     best: tuple[int, int] = (0, 0)
     chosen = None
@@ -248,7 +248,7 @@ def _refuse_uncalculated(content: bytes, sheet_number: int, header_index: int) -
     يكتبها مولّد ملفات على خادم لم يحسبها؛ وما حُفظ من Excel يحمل قيمه.
     """
     # كل الصفوف، لا أولها: معادلة في الصف 33 كانت تمر عمولةً فارغة وخسارة مؤكدة كاذبة
-    # (فحص Codex 2026-11-07).
+    # (فحص مستقل 2026-11-07).
     start = header_index + 2
     formulas = load_workbook(io.BytesIO(content), read_only=True, data_only=False)
     cached = load_workbook(io.BytesIO(content), read_only=True, data_only=True)

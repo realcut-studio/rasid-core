@@ -423,7 +423,7 @@ class TestEarlyCouponUse:
         assert report.actual_loss == Money(Decimal("65"), "SAR")
 
     def test_coupon_findings_say_they_rest_on_the_current_coupon_terms(self) -> None:
-        """سلة لا تعطي سجل تعديل الكوبون: حدٌّ خُفّض أو تاريخٌ قُدّم بعد الاستخدامات
+        """المنصة لا تعطي سجل تعديل الكوبون: حدٌّ خُفّض أو تاريخٌ قُدّم بعد الاستخدامات
         يُنتج نتيجة على شرطٍ لم يكن قائمًا. فكل نتيجة حدٍّ أو تواريخ تحمل التنبيه."""
         start = AS_OF - timedelta(days=1)
         data = _dataset(
@@ -593,7 +593,7 @@ class TestCouponLimitBreachInsufficiency:
         )
         assert outcome.findings == ()
         assert outcome.skips[0].reason_key == REASON_USAGE_HISTORY_INCOMPLETE
-        # الرقمان يصلان التاجر: «سلة تقول ٩ ونحن نرى ٣» (مراجعة المالك).
+        # الرقمان يصلان التاجر: «المنصة تقول ٩ ونحن نرى ٣» (مراجعة).
         assert dict(outcome.skips[0].details) == {
             "coupon": "WELCOME15",
             "reported": "9",
@@ -1770,7 +1770,7 @@ class TestSettlementEvidenceOutlivesTheReportWindow:
 
         assert outcome.findings == ()
         # الردّ مثبت بسجلّ المعاملات: «قُبل بعد انتهائه بلا خسارة»، لا «دفعٌ لم يثبت»
-        # (فحص Codex، 2026-10-03).
+        # (فحص مستقل، 2026-10-03).
         assert REASON_COUPON_ACCEPTED_AFTER_EXPIRY in {skip.reason_key for skip in outcome.skips}
 
     def test_a_stale_transaction_watermark_cannot_prove_no_later_refund(self) -> None:
@@ -1865,7 +1865,7 @@ class TestMixedCurrencyIsContainedNotFatal:
         )
 
     def test_only_the_foreign_row_is_dropped_and_declared(self) -> None:
-        """مراجعة Codex (2026-09-30): الصفّ بالدولار كان يُسقط نتيجة الريال السليمة
+        """مراجعة مستقل (2026-09-30): الصفّ بالدولار كان يُسقط نتيجة الريال السليمة
         معه. الآن يُسقط وحده ويُعلن عدده، ويبقى الاستخدام بالريال خسارةً مؤكدة."""
         report = DetectionEngine([ExpiredCouponUseRule()]).run(self._mixed_dataset())
         (finding,) = report.findings
@@ -2181,14 +2181,14 @@ class TestSettlementIsAnsweredFromAnIndexNotAScan:
 
 
 # ── حملة الإنذار الكاذب 2026-09-28 ─────────────────────────────────
-# ثلاث حالات أنتجت «خسارة مؤكدة» أو «انكشافًا قائمًا» على استخدام سمحت به سلة
+# ثلاث حالات أنتجت «خسارة مؤكدة» أو «انكشافًا قائمًا» على استخدام سمحت به المنصة
 # نفسها. كل حالة هنا مع مقابلها الموجب: حارسٌ يمنع كل شيء يمرّ من السالب وحده.
 
 RIYADH = timezone(timedelta(hours=3))
 
 
 class TestTheExpiryDayIsValid:
-    """سلة تُرسل تاريخ الانتهاء بمنتصف الليل؛ التاجر اختار **يومًا**."""
+    """المنصة تُرسل تاريخ الانتهاء بمنتصف الليل؛ التاجر اختار **يومًا**."""
 
     EXPIRY_DAY = datetime(2026, 8, 10, 0, 0, tzinfo=RIYADH)
 
@@ -2311,7 +2311,7 @@ class TestAnExpiredOpenCouponIsNoLongerExposure:
 
 
 class TestASwitchedOffOpenCouponIsNotExposure:
-    """كوبونٌ أوقفه التاجر في سلة لم يعد «متاحًا»؛ والحالة المجهولة تبقى كما كانت."""
+    """كوبونٌ أوقفه التاجر في المنصة لم يعد «متاحًا»؛ والحالة المجهولة تبقى كما كانت."""
 
     def _run(self, status: str) -> int:
         used = AS_OF - timedelta(days=5)
@@ -2652,7 +2652,7 @@ class TestAuditRoundThreeNegativeStockFixes:
             variants=(VariantView(external_id="S", quantity=-1),),
         )
         outcome = NegativeStockRule().evaluate(_dataset(products=(product,)))
-        # قرار المالك (2026-10-04): المقاس قد يختلف سعره، فلا يُستعار سعر الأب
+        # قرار (2026-10-04): المقاس قد يختلف سعره، فلا يُستعار سعر الأب
         # (كان يعطي 50). يُعلن المنتج بلا مبلغ، ولا يُحسب مجموع المنتج بدله.
         assert outcome.findings == ()
         assert outcome.skips[0].details["products"] == "P-1"
@@ -2741,8 +2741,8 @@ class TestCouponIdentity:
         assert len(ExpiredCouponUseRule().evaluate(data).findings) == 1
 
 
-class TestCodexReviewFindings:
-    """ملاحظات مراجعة Codex المستقلة (2026-09-30)، كلٌّ مثبت باختبار."""
+class TestIndependentReviewFindings:
+    """ملاحظات مراجعة مستقلةة (2026-09-30)، كلٌّ مثبت باختبار."""
 
     def _covering(self) -> TransactionView:
         return TransactionView(
@@ -2858,7 +2858,7 @@ class TestRemainingKnownDefects:
         }
 
     def test_limit_history_is_complete_by_the_paid_count(self) -> None:
-        """سلة تعدّ المدفوع (V-30): ملغى + مدفوعان، والعدّاد ٢ ⇒ السجلّ مكتمل والتجاوز يُرى."""
+        """المنصة تعدّ المدفوع (V-30): ملغى + مدفوعان، والعدّاد ٢ ⇒ السجلّ مكتمل والتجاوز يُرى."""
         start = AS_OF - timedelta(days=4)
         orders = (
             _order("P-1", placed_at=start),

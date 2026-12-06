@@ -41,7 +41,7 @@ class ChannelProfitability:
     """ما أضافه التطبيق للمطعم (تعويضات له وإكمال حد أدنى). يُنقص الكلفة."""
     orders_unknown_status: int = 0
     """طلبات بحالة لم نتعرّف عليها (Accepted، تم...): لا تُحسب مبيعات ولا تُفحص،
-    فتُعلن بعددها بدل أن تختفي (تدقيق Codex، M05)."""
+    فتُعلن بعددها بدل أن تختفي (تدقيق مستقل، M05)."""
     net_is_estimate: bool = False
     """لا عمود صافٍ مربوط: الصافي = المبيعات − الخصومات المذكورة، فهو حد أعلى
     لما وصل (بند لم يُربط عموده لا يُطرح)، والكلفة حد أدنى."""
@@ -130,7 +130,7 @@ def channel_profitability(dataset: ChannelDataset) -> ChannelProfitability:
     if not dataset.has(LineField.net_payout):
         return _estimated_from_deductions(dataset)
     # رفوع بلا عمود صافٍ تُقدَّر أسطرها وحدها؛ صافي الرفوع الأخرى معلوم ولا
-    # يُعاد تقديره (تدقيق Codex، H03).
+    # يُعاد تقديره (تدقيق مستقل، H03).
     sales = [line for line in dataset.lines if line.is_sale]
     known_sales = [line for line in sales if line.net_known]
     # المصروف: صافي سطر البيع نفسه. سطر تعديل على طلب لم يُصرف لا يجعله مصروفًا،
